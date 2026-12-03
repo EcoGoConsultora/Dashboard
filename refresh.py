@@ -1952,6 +1952,60 @@ def _calendario_pagos(ws, cuantos=3):
         return None
     return {"meses": meses, "fuente": fuente}
 
+MESES_ES = ["", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
+            "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
+
+def _calendario_monitor(ws, desde, hasta_anio):
+    """Los meses que todavia no estan cargados a mano, armados desde 'Monitor'.
+
+    La hoja 'Calendario de pagos (nuevo)' la escribe el analista mes a mes y
+    siempre termina en el mes en curso. 'Monitor' es la base: una fila por
+    pago, con ticker, tipo, fecha de vencimiento y los seis montos, y llega
+    hasta el vencimiento del ultimo bono. Con eso se arma el resto del
+    calendario sin esperar la carga manual, y cuadra: los doce meses de 2027
+    dan los mismos totales que la hoja 'Vencimientos mensual'.
+
+    Lo unico que no sale de aca son las licitaciones, que se llaman mes a mes
+    y no existen todavia; por eso estos meses se marcan origen='monitor' y la
+    pagina avisa que van sin licitaciones.
+
+    'desde' es el (anio, mes) del ultimo bloque cargado a mano: se devuelve de
+    ahi en adelante, sin pisarlo. Los montos de 'Monitor' estan en millones y
+    el calendario en billones."""
+    C_TICKER, C_TIPO, C_FECHA = 7, 9, 19
+    C_MONTOS = (39, 40, 41, 42, 43, 44)      # total, capital, int, y privados
+    cols = ("total", "capital", "intereses", "priv_total", "priv_capital", "priv_intereses")
+    MILLON = 1e6
+
+    eventos = {}
+    for fila in ws.iter_rows(min_row=5, max_col=max(C_MONTOS), values_only=True):
+        f = fila[C_FECHA - 1]
+        if not isinstance(f, datetime):
+            continue                          # las filas sin vencimiento cargado
+        if (f.year, f.month) <= desde or f.year > hasta_anio:
+            continue
+        k = (f.year, f.month, f.day,
+             str(fila[C_TICKER - 1] or "").strip(), str(fila[C_TIPO - 1] or "").strip())
+        acum = eventos.setdefault(k, [0.0] * 6)
+        for i, c in enumerate(C_MONTOS):
+            v = fila[c - 1]
+            if isinstance(v, (int, float)):
+                acum[i] += float(v)           # un mismo bono puede pagar en dos renglones
+
+    meses = []
+    for (anio, mes) in sorted({(k[0], k[1]) for k in eventos}):
+        filas, total = [], [0.0] * 6
+        for k in sorted(k for k in eventos if (k[0], k[1]) == (anio, mes)):
+            montos = [x / MILLON for x in eventos[k]]
+            for i in range(6):
+                total[i] += montos[i]
+            filas.append({"dia": k[2], "ticker": k[3], "tipo": k[4],
+                          **dict(zip(cols, montos))})
+        meses.append({"anio": anio, "mes": mes, "mes_nombre": MESES_ES[mes],
+                      "filas": filas, "total": dict(zip(cols, total)),
+                      "origen": "monitor"})
+    return meses
+
 def extract_deuda(status):
     """
     Cuadro Lopez Murphy (deuda publica bruta/neta, historico anual), cuadro
@@ -2005,6 +2059,27 @@ def extract_deuda(status):
         try:
             cal = _calendario_pagos(wb2["Calendario de pagos (nuevo)"])
             if cal:
+                # Lo cargado a mano termina en el mes en curso; el resto del
+                # horizonte sale de la hoja 'Monitor' (ver _calendario_monitor).
+                ult = cal["meses"][-1]
+                try:
+                    futuros = _calendario_monitor(wb2["Monitor"],
+                                                  (ult["anio"], ult["mes"]),
+                                                  ult["anio"] + 1)
+                    cal["meses"] = cal["meses"] + futuros
+                    if futuros:
+                        status.ok("Deuda - Calendario proyectado",
+                                  f"{len(futuros)} meses desde Monitor "
+                                  f"({futuros[0]['mes_nombre']} {futuros[0]['anio']} a "
+                                  f"{futuros[-1]['mes_nombre']} {futuros[-1]['anio']}) "
+                                  f"· sin licitaciones")
+                    else:
+                        status.warn("Deuda - Calendario proyectado",
+                                    "la hoja Monitor no tiene vencimientos posteriores "
+                                    f"a {ult['mes_nombre']} {ult['anio']}")
+                except Exception as e:
+                    status.warn("Deuda - Calendario proyectado",
+                                f"no pude armarlo desde Monitor: {e}")
                 data['calendario_pagos'] = cal
                 ms = cal["meses"]
                 venc = sum(1 for m in ms for x in m["filas"] if not x.get("licitacion"))
@@ -2013,7 +2088,8 @@ def extract_deuda(status):
                           f"{ms[0]['mes_nombre']} {ms[0]['anio']} a "
                           f"{ms[-1]['mes_nombre']} {ms[-1]['anio']} · "
                           f"{venc} vencimientos · {lic} licitaciones")
-                sin_total = [f"{m['mes_nombre']} {m['anio']}" for m in ms if not m.get("total")]
+                sin_total = [f"{m['mes_nombre']} {m['anio']}" for m in ms
+                             if not m.get("total") and m.get("origen") != "monitor"]
                 if sin_total:
                     status.warn("Deuda - Calendario de pagos",
                                 "sin fila de total: " + ", ".join(sin_total))

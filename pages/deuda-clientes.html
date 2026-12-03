@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Deuda · Eco Go</title>
-  <link rel="stylesheet" href="../assets/css/theme.css?v=202612021647"/>
+  <link rel="stylesheet" href="../assets/css/theme.css?v=202612031147"/>
   <link rel="icon" type="image/jpeg" href="../assets/img/logo-ecogo.jpg"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
@@ -56,6 +56,9 @@
       border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
     .cal-pagos tr.cal-mes.abierto .cal-flecha{transform:rotate(90deg)}
     /* el total viaja en la franja: se ve aunque el mes este plegado */
+    .cal-pagos .cal-proy{font-size:.62rem;font-weight:600;letter-spacing:.04em;
+      text-transform:none;padding:1px 7px;border-radius:9px;
+      background:rgba(255,255,255,.17);color:#fff;opacity:.95}
     .cal-pagos .cal-mes-total{float:right;font-weight:600;letter-spacing:0;text-transform:none;opacity:.9}
     .cal-oculto{display:none!important}
   </style>
@@ -117,8 +120,8 @@
     </main>
   </div>
 
-  <script src="../assets/js/layout.js?v=202612021647"></script>
-  <script src="../assets/data/deuda.js?v=202612021647"></script>
+  <script src="../assets/js/layout.js?v=202612031147"></script>
+  <script src="../assets/data/deuda.js?v=202612031147"></script>
   <script>
   (function(){
     var D = window.DEUDA_DATA || {};
@@ -285,7 +288,16 @@
       var meses = calMeses(cal);
       if (!el || !meses.length) return;
       document.getElementById('calPagosTitulo').textContent = calRotulo(meses);
-      if (cal.fuente) document.getElementById('calPagosFuente').textContent = cal.fuente;
+      var proyectados = meses.some(function(m){ return m.origen === 'monitor'; });
+      var pie = cal.fuente || '';
+      if (proyectados) {
+        /* Los meses proyectados salen del monitor de deuda, no de la carga
+           manual: tienen los vencimientos de cada bono pero no las
+           licitaciones, que Finanzas llama mes a mes. */
+        pie += (pie ? ' · ' : '') + 'Los meses marcados «proyectado» se arman desde el '
+             + 'monitor de deuda y van sin licitaciones, que se llaman mes a mes.';
+      }
+      if (pie) document.getElementById('calPagosFuente').textContent = pie;
 
       function montos(m) {
         return CAL_COLS.map(function(k, i){
@@ -301,17 +313,31 @@
         '<th colspan="3" class="dt-group-end">Total</th><th colspan="3">Con acreedores privados</th></tr>' +
         '<tr class="dt-subrow"><th>Total</th><th>Capital</th><th class="dt-group-end">Intereses</th>' +
         '<th>Total</th><th>Capital</th><th>Intereses</th></tr></thead><tbody>';
+      /* Arranca abierto el mes en curso. Si no esta en la ventana, el ultimo
+         que cargo el analista; y si tampoco, el ultimo de todos. */
+      var hoy = new Date(), inicial = -1;
       meses.forEach(function(m, i){
-        /* Arranca abierto el mes mas nuevo, que es el que se viene; los de
-           atras quedan plegados y se abren tocando la franja. */
-        var abierto = (i === meses.length - 1);
+        if (m.anio === hoy.getFullYear() && m.mes === hoy.getMonth() + 1) inicial = i;
+      });
+      if (inicial < 0) {
+        for (var k = meses.length - 1; k >= 0; k--) {
+          if (meses[k].origen !== 'monitor') { inicial = k; break; }
+        }
+      }
+      if (inicial < 0) inicial = meses.length - 1;
+
+      meses.forEach(function(m, i){
+        var abierto = (i === inicial);
         var oculto = abierto ? '' : ' cal-oculto';
         var rotulo = m.mes_nombre + ' ' + m.anio;
+        var leido = rotulo + (m.origen === 'monitor' ? ', proyectado' : '');
         html += '<tr class="cal-mes' + (abierto ? ' abierto' : '') + '" data-mes="' + i + '"' +
                 ' tabindex="0" role="button" aria-expanded="' + abierto + '"' +
-                ' aria-label="' + rotulo + ', desplegar o plegar">' +
+                ' aria-label="' + leido + ', desplegar o plegar">' +
                 '<td colspan="9"><span class="cal-mes-cab">' +
-                  '<span class="cal-flecha" aria-hidden="true"></span>' + rotulo + '</span>' +
+                  '<span class="cal-flecha" aria-hidden="true"></span>' + rotulo +
+                  (m.origen === 'monitor' ? ' <span class="cal-proy">proyectado</span>' : '') +
+                  '</span>' +
                   (m.total ? '<span class="cal-mes-total">Total ' + fmtCell('', m.total.total) + '</span>' : '') +
                 '</td></tr>';
         m.filas.forEach(function(f){
@@ -424,7 +450,8 @@
         };
         var rows = [];
         calMeses(D.calendario_pagos).forEach(function(M){
-          var mes = M.mes_nombre + ' ' + M.anio;
+          /* El CSV se abre lejos de la pagina: el mes proyectado se avisa ahi mismo. */
+          var mes = M.mes_nombre + ' ' + M.anio + (M.origen === 'monitor' ? ' (proyectado)' : '');
           M.filas.forEach(function(f){
             rows.push(f.licitacion ? fila(mes, f.dia, 'Licitación', '', null) : fila(mes, f.dia, f.ticker, f.tipo, f));
           });
