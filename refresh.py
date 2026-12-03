@@ -1955,15 +1955,23 @@ def _calendario_pagos(ws, cuantos=3):
 MESES_ES = ["", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
             "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
 
-def _calendario_monitor(ws, desde, hasta_anio):
+CAL_MESES_PROYECTADOS = 2       # cuantos meses se publican por delante
+
+def _calendario_monitor(ws, desde, cuantos=CAL_MESES_PROYECTADOS):
     """Los meses que todavia no estan cargados a mano, armados desde 'Monitor'.
 
     La hoja 'Calendario de pagos (nuevo)' la escribe el analista mes a mes y
     siempre termina en el mes en curso. 'Monitor' es la base: una fila por
     pago, con ticker, tipo, fecha de vencimiento y los seis montos, y llega
-    hasta el vencimiento del ultimo bono. Con eso se arma el resto del
-    calendario sin esperar la carga manual, y cuadra: los doce meses de 2027
-    dan los mismos totales que la hoja 'Vencimientos mensual'.
+    hasta el vencimiento del ultimo bono. Con eso se adelantan los meses que
+    faltan sin esperar la carga manual, y cuadra: armado desde aca, diciembre
+    de 2026 da los mismos tickers y montos que el bloque cargado a mano, y los
+    doce meses de 2027 dan los mismos totales que la hoja 'Vencimientos
+    mensual'.
+
+    Se publican solo 'cuantos' meses, no todo el horizonte: la hoja llega
+    hasta 2027 entero pero el tablero muestra los dos que se vienen y el resto
+    queda en el Excel. Para mover la ventana, CAL_MESES_PROYECTADOS.
 
     Lo unico que no sale de aca son las licitaciones, que se llaman mes a mes
     y no existen todavia; por eso estos meses se marcan origen='monitor' y la
@@ -1982,7 +1990,7 @@ def _calendario_monitor(ws, desde, hasta_anio):
         f = fila[C_FECHA - 1]
         if not isinstance(f, datetime):
             continue                          # las filas sin vencimiento cargado
-        if (f.year, f.month) <= desde or f.year > hasta_anio:
+        if (f.year, f.month) <= desde:
             continue
         k = (f.year, f.month, f.day,
              str(fila[C_TICKER - 1] or "").strip(), str(fila[C_TIPO - 1] or "").strip())
@@ -1993,7 +2001,7 @@ def _calendario_monitor(ws, desde, hasta_anio):
                 acum[i] += float(v)           # un mismo bono puede pagar en dos renglones
 
     meses = []
-    for (anio, mes) in sorted({(k[0], k[1]) for k in eventos}):
+    for (anio, mes) in sorted({(k[0], k[1]) for k in eventos})[:cuantos]:
         filas, total = [], [0.0] * 6
         for k in sorted(k for k in eventos if (k[0], k[1]) == (anio, mes)):
             montos = [x / MILLON for x in eventos[k]]
@@ -2064,8 +2072,7 @@ def extract_deuda(status):
                 ult = cal["meses"][-1]
                 try:
                     futuros = _calendario_monitor(wb2["Monitor"],
-                                                  (ult["anio"], ult["mes"]),
-                                                  ult["anio"] + 1)
+                                                  (ult["anio"], ult["mes"]))
                     cal["meses"] = cal["meses"] + futuros
                     if futuros:
                         status.ok("Deuda - Calendario proyectado",
