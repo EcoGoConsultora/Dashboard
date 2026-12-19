@@ -1,0 +1,318 @@
+[1797724393.127][INFO]: Starting ChromeDriver 159.0.8154.59 (feb46ee808abee961e9321277b70b55697d3f8ad-refs/branch-heads/8154@{#2443}) on port 41625
+[1797724393.127][INFO]: Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+[1797724393.130][INFO]: ChromeDriver was started successfully on port 41625
+[1797724393.137][INFO]: [3cbb677147b8e08f764192637ec76214] COMMAND InitSession {
+   "capabilities": {
+      "alwaysMatch": {
+         "browserName": "chrome",
+         "browserVersion": null,
+         "goog:chromeOptions": {
+            "args": [ "--headless=new", "--disable-gpu", "--disable-dev-shm-usage", "--no-sandbox", "--window-size=1600,1200", "--remote-debugging-pipe", "--no-first-run", "--no-default-browser-check", "--disable-background-networking", "--disable-default-apps", "--disable-extensions", "--disable-sync", "--disable-breakpad", "--noerrdialogs", "--user-data-dir=/home/runner/work/Dashboard/Dashboard/markets_pipeline/tmp_runtime/selenium/profiles/byma/20261219_235313_088876_primary/user-data", "--data-path=/home/runner/work/Dashboard/Dashboard/markets_pipeline/tmp_runtime/selenium/profiles/byma/20261219_235313_088876_primary/data-path", "--disk-cache-dir=/home/runner/work/Dashboard/Dashboard/markets_pipeline/tmp_runtime/selenium/profiles/byma/20261219_235313_088876_primary/disk-cache" ],
+            "binary": "/opt/google/chrome/chrome",
+            "extensions": [  ]
+         },
+         "goog:loggingPrefs": {
+            "performance": "ALL"
+         },
+         "pageLoadStrategy": "normal"
+      },
+      "firstMatch": [ {
+      } ]
+   }
+}
+[1797724393.137][INFO]: Populating Preferences file: {
+   "alternate_error_pages": {
+      "enabled": false
+   },
+   "autofill": {
+      "enabled": false
+   },
+   "browser": {
+      "check_default_browser": false
+   },
+   "distribution": {
+      "import_bookmarks": false,
+      "import_history": false,
+      "import_search_engine": false,
+      "make_chrome_default_for_user": false,
+      "skip_first_run_ui": true
+   },
+   "dns_prefetching": {
+      "enabled": false
+   },
+   "profile": {
+      "content_settings": {
+         "pattern_pairs": {
+            "https://*,*": {
+               "media-stream": {
+                  "audio": "Default",
+                  "video": "Default"
+               }
+            }
+         }
+      },
+      "default_content_setting_values": {
+         "geolocation": 1
+      },
+      "default_content_settings": {
+         "geolocation": 1,
+         "mouselock": 1,
+         "notifications": 1,
+         "popups": 1,
+         "ppapi-broker": 1
+      },
+      "password_manager_enabled": false
+   },
+   "safebrowsing": {
+      "enabled": false
+   },
+   "search": {
+      "suggest_enabled": false
+   },
+   "translate": {
+      "enabled": false
+   }
+}
+[1797724393.137][INFO]: Populating Local State file: {
+   "background_mode": {
+      "enabled": false
+   },
+   "ssl": {
+      "rev_checking": {
+         "enabled": false
+      }
+   }
+}
+[1797724393.137][INFO]: Launching chrome: /opt/google/chrome/chrome --allow-pre-commit-input --data-path=/home/runner/work/Dashboard/Dashboard/markets_pipeline/tmp_runtime/selenium/profiles/byma/20261219_235313_088876_primary/data-path --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-breakpad --disable-client-side-phishing-detection --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=IgnoreDuplicateNavs,Prewarm --disable-gpu --disable-hang-monitor --disable-popup-blocking --disable-prompt-on-repost --disable-sync --disk-cache-dir=/home/runner/work/Dashboard/Dashboard/markets_pipeline/tmp_runtime/selenium/profiles/byma/20261219_235313_088876_primary/disk-cache --enable-automation --enable-logging=stderr --headless=new --log-level=0 --no-default-browser-check --no-first-run --no-sandbox --no-service-autorun --noerrdialogs --password-store=basic --remote-debugging-pipe --test-type=webdriver --use-mock-keychain --user-data-dir=/home/runner/work/Dashboard/Dashboard/markets_pipeline/tmp_runtime/selenium/profiles/byma/20261219_235313_088876_primary/user-data --window-size=1600,1200
+[1219/235313.159771:WARNING:chrome/app/chrome_main_linux.cc:84] Read channel stable from /opt/google/chrome/CHROME_VERSION_EXTRA
+[3428:3453:1219/235313.182283:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3453:1219/235313.182550:WARNING:dbus/object_proxy.cc:439] Failed to connect to NameOwnerChanged signal for object: /org/freedesktop/portal/desktop
+[3428:3453:1219/235313.182563:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3453:1219/235313.182575:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3448:1219/235313.182661:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3448:1219/235313.183318:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3448:1219/235313.184255:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3428:1219/235313.192100:INFO:components/enterprise/browser/controller/chrome_browser_cloud_management_controller.cc:247] No machine level policy manager exists.
+[3467:3467:1219/235313.203174:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1651] drmGetDevices2() has not found any devices
+[3467:3467:1219/235313.203979:WARNING:sandbox/policy/linux/sandbox_linux.cc:406] InitializeSandbox() called with multiple threads in process gpu-process.
+[3428:3448:1219/235313.213808:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3428:1219/235313.277021:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3428:3448:1219/235313.277091:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3428:1219/235313.277168:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3428:3448:1219/235313.277184:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3428:1219/235313.279133:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3428:3428:1219/235313.300429:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3428:3428:1219/235313.300489:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3428:3448:1219/235313.301769:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3428:1219/235313.304813:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[3428:3428:1219/235313.304828:WARNING:dbus/property.cc:174] GetAll request failed for: org.freedesktop.UPower.Device
+[3428:3428:1219/235313.308127:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3428:3448:1219/235313.308755:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3428:1219/235313.311937:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3428:3448:1219/235313.312158:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[3428:3428:1219/235313.314328:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[3428:3428:1219/235313.314340:WARNING:ui/base/idle/idle_linux.cc:111] None of the known D-Bus ScreenSaver services could be used.
+[3428:3428:1219/235313.321017:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.NetworkManager.GetDevices: object_path= /org/freedesktop/NetworkManager: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.NetworkManager was not provided by any .service files
+[3428:3428:1219/235313.321038:WARNING:services/device/geolocation/wifi_data_provider_linux.cc:171] Failed to get the device list
+[1797724393.382][INFO]: [3cbb677147b8e08f764192637ec76214] RESPONSE InitSession {
+   "capabilities": {
+      "acceptInsecureCerts": false,
+      "browserName": "chrome",
+      "browserVersion": "159.0.8154.58",
+      "chrome": {
+         "chromedriverVersion": "159.0.8154.59 (feb46ee808abee961e9321277b70b55697d3f8ad-refs/branch-heads/8154@{#2443})",
+         "userDataDir": "/home/runner/work/Dashboard/Dashboard/markets_pipeline/tmp_runtime/selenium/profiles/byma/20261219_235313_088876_primary/user-data"
+      },
+      "fedcm:accounts": true,
+      "goog:processID": 3428,
+      "networkConnectionEnabled": false,
+      "pageLoadStrategy": "normal",
+      "platformName": "linux",
+      "proxy": {
+      },
+      "setWindowRect": true,
+      "strictFileInteractability": false,
+      "timeouts": {
+         "implicit": 0,
+         "pageLoad": 300000,
+         "script": 30000
+      },
+      "unhandledPromptBehavior": "dismiss and notify",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "webauthn:extension:cmtgKey": true,
+      "webauthn:extension:credBlob": true,
+      "webauthn:extension:largeBlob": true,
+      "webauthn:extension:minPinLength": true,
+      "~~~": "..."
+   },
+   "sessionId": "3cbb677147b8e08f764192637ec76214"
+}
+[1797724393.388][INFO]: [3cbb677147b8e08f764192637ec76214] COMMAND Navigate {
+   "url": "https://open.bymadata.com.ar/#/dashboard"
+}
+[1797724393.388][INFO]: Waiting for pending navigations...
+[1797724393.504][INFO]: Done waiting for pending navigations. Status: ok
+[3428:3428:1219/235314.006709:WARNING:CONSOLE:0] "Error with Permissions-Policy header: Invalid allowlist item(*Cross-Origin-Enbedder-Policy) for feature vertical-scroll. Allowlist item must be *, self or quoted url.", source:  (0)
+[3428:3428:1219/235314.006749:WARNING:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'document-domain'.", source:  (0)
+[3428:3428:1219/235314.006775:WARNING:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'execution-while-not-rendered'.", source:  (0)
+[3428:3428:1219/235314.006855:WARNING:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'execution-while-out-of-viewport'.", source:  (0)
+[3428:3428:1219/235314.006881:WARNING:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'navigation-override'.", source:  (0)
+[3428:3428:1219/235314.006905:WARNING:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'web-share'.", source:  (0)
+[3428:3428:1219/235314.006933:WARNING:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'window-placement'.", source:  (0)
+[3428:3428:1219/235314.006970:WARNING:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'vertical-scroll'.", source:  (0)
+[1797724394.020][INFO]: Waiting for pending navigations...
+[3428:3428:1219/235315.374392:INFO:CONSOLE:0] "<meta name="apple-mobile-web-app-capable" content="yes"> is deprecated. Please include <meta name="mobile-web-app-capable" content="yes">", source: https://open.bymadata.com.ar/#/dashboard (0)
+[1797724395.375][INFO]: Done waiting for pending navigations. Status: ok
+[1797724395.375][INFO]: [3cbb677147b8e08f764192637ec76214] RESPONSE Navigate
+[1797724395.376][INFO]: [3cbb677147b8e08f764192637ec76214] COMMAND FindElement {
+   "using": "tag name",
+   "value": "app-root"
+}
+[1797724395.376][INFO]: Waiting for pending navigations...
+[1797724395.376][INFO]: Done waiting for pending navigations. Status: ok
+[1797724395.381][INFO]: Waiting for pending navigations...
+[1797724395.470][INFO]: Done waiting for pending navigations. Status: ok
+[1797724395.470][INFO]: [3cbb677147b8e08f764192637ec76214] RESPONSE FindElement {
+   "element-6066-11e4-a52e-4f735466cecf": "f.8252E8A3978C4F28BC07456A417F9F11.d.5641AECBA4424928DA924620F171EC79.e.18"
+}
+[3428:3428:1219/235315.475357:INFO:CONSOLE:1] "onReflow [object Object]", source: https://open.bymadata.com.ar/main.cd077c72f0dab8d2.js (1)
+[3428:3428:1219/235315.611244:INFO:CONSOLE:0] "Error with Permissions-Policy header: Invalid allowlist item(*Cross-Origin-Enbedder-Policy) for feature vertical-scroll. Allowlist item must be *, self or quoted url.", source:  (0)
+[3428:3428:1219/235315.611293:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'document-domain'.", source:  (0)
+[3428:3428:1219/235315.611312:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'execution-while-not-rendered'.", source:  (0)
+[3428:3428:1219/235315.611331:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'execution-while-out-of-viewport'.", source:  (0)
+[3428:3428:1219/235315.611350:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'navigation-override'.", source:  (0)
+[3428:3428:1219/235315.611365:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'web-share'.", source:  (0)
+[3428:3428:1219/235315.611381:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'window-placement'.", source:  (0)
+[3428:3428:1219/235315.611402:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'vertical-scroll'.", source:  (0)
+[3428:3428:1219/235315.769202:INFO:CONSOLE:0] "Error with Permissions-Policy header: Invalid allowlist item(*Cross-Origin-Enbedder-Policy) for feature vertical-scroll. Allowlist item must be *, self or quoted url.", source:  (0)
+[3428:3428:1219/235315.769570:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'document-domain'.", source:  (0)
+[3428:3428:1219/235315.769600:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'execution-while-not-rendered'.", source:  (0)
+[3428:3428:1219/235315.769617:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'execution-while-out-of-viewport'.", source:  (0)
+[3428:3428:1219/235315.769635:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'navigation-override'.", source:  (0)
+[3428:3428:1219/235315.769653:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'web-share'.", source:  (0)
+[3428:3428:1219/235315.769671:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'window-placement'.", source:  (0)
+[3428:3428:1219/235315.769687:INFO:CONSOLE:0] "Error with Permissions-Policy header: Unrecognized feature: 'vertical-scroll'.", source:  (0)
+[3428:3428:1219/235315.962363:INFO:CONSOLE:278] "Permissions policy violation: unload is not allowed in this document.", source: https://open.bymadata.com.ar/assets/charting_library/static/bundles/library.05d97551e2b48003a680.js (278)
+[3428:3428:1219/235315.983980:INFO:CONSOLE:1309] "Permissions policy violation: unload is not allowed in this document.", source: https://open.bymadata.com.ar/assets/charting_library/static/bundles/library.05d97551e2b48003a680.js (1309)
+[3428:3428:1219/235315.994214:INFO:CONSOLE:278] "Permissions policy violation: unload is not allowed in this document.", source: https://open.bymadata.com.ar/assets/charting_library/static/bundles/library.05d97551e2b48003a680.js (278)
+[3428:3428:1219/235316.005219:INFO:CONSOLE:1309] "Permissions policy violation: unload is not allowed in this document.", source: https://open.bymadata.com.ar/assets/charting_library/static/bundles/library.05d97551e2b48003a680.js (1309)
+[3428:3428:1219/235323.313514:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.NetworkManager.GetDevices: object_path= /org/freedesktop/NetworkManager: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.NetworkManager was not provided by any .service files
+[3428:3428:1219/235323.313536:WARNING:services/device/geolocation/wifi_data_provider_linux.cc:171] Failed to get the device list
+[1797724403.471][INFO]: [3cbb677147b8e08f764192637ec76214] COMMAND FindElement {
+   "using": "tag name",
+   "value": "body"
+}
+[1797724403.485][INFO]: Waiting for pending navigations...
+[1797724403.485][INFO]: Done waiting for pending navigations. Status: ok
+[1797724403.490][INFO]: Waiting for pending navigations...
+[1797724403.490][INFO]: Done waiting for pending navigations. Status: ok
+[1797724403.490][INFO]: [3cbb677147b8e08f764192637ec76214] RESPONSE FindElement {
+   "element-6066-11e4-a52e-4f735466cecf": "f.8252E8A3978C4F28BC07456A417F9F11.d.5641AECBA4424928DA924620F171EC79.e.242"
+}
+[1797724403.491][INFO]: [3cbb677147b8e08f764192637ec76214] COMMAND GetElementText {
+   "id": "f.8252E8A3978C4F28BC07456A417F9F11.d.5641AECBA4424928DA924620F171EC79.e.242"
+}
+[1797724403.491][INFO]: Waiting for pending navigations...
+[1797724403.491][INFO]: Done waiting for pending navigations. Status: ok
+[1797724403.747][INFO]: Waiting for pending navigations...
+[1797724403.747][INFO]: Done waiting for pending navigations. Status: ok
+[1797724403.747][INFO]: [3cbb677147b8e08f764192637ec76214] RESPONSE GetElementText "Mercado cerradoÚlt. actualizac. 19/12/2026 - 20:53 -Precios con 20 minutos de demora\nREGISTRARSE\nRENTA VARIABLE\nRENTA FIJA\nDERIVADOS\nNOTICIAS Y EVENTOS\nDashboard\nÍNDICES RENTA VARIABLE\nEspecie\nDe..."
+[1797724403.748][INFO]: [3cbb677147b8e08f764192637ec76214] COMMAND GetLog {
+   "type": "performance"
+}
+[1797724403.749][INFO]: [3cbb677147b8e08f764192637ec76214] RESPONSE GetLog [ {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.policyUpdated\",\"params\":{}},\"webview\":\"8252E8A3978C4F28BC07456A417F9F11\"}",
+   "timestamp": 1.79772439333e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.loadingFinished\",\"params\":{\"encodedBodyLength\":1202,\"encodedDataLength\":1202,\"requestId\":\"48D99332D44C274D22B0E70E78FAAC82\",\"timestamp\":367.465272}},\"webview\":\"8252E8A...",
+   "timestamp": 1.797724393346e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.policyUpdated\",\"params\":{}},\"webview\":\"8252E8A3978C4F28BC07456A417F9F11\"}",
+   "timestamp": 1.797724393348e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Page.frameAttached\",\"params\":{\"frameId\":\"5C435D7D01AEBD6C4890398007D9AD3B\",\"parentFrameId\":\"8252E8A3978C4F28BC07456A417F9F11\"}},\"webview\":\"8252E8A3978C4F28BC07456A417F9F11\"}",
+   "timestamp": 1.797724393349e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Page.frameRequestedNavigation\",\"params\":{\"disposition\":\"currentTab\",\"frameId\":\"5C435D7D01AEBD6C4890398007D9AD3B\",\"reason\":\"initialFrameNavigation\",\"url\":\"about:blank\"}},\"webvi...",
+   "timestamp": 1.797724393349e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Page.frameNavigated\",\"params\":{\"frame\":{\"adFrameStatus\":{\"adFrameType\":\"none\",\"explanations\":[]},\"crossOriginIsolatedContextType\":\"NotIsolated\",\"domainAndRegistry\":\"\",\"gatedAP...",
+   "timestamp": 1.797724393349e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Page.frameStartedLoading\",\"params\":{\"frameId\":\"5C435D7D01AEBD6C4890398007D9AD3B\"}},\"webview\":\"8252E8A3978C4F28BC07456A417F9F11\"}",
+   "timestamp": 1.797724393349e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Page.frameStoppedLoading\",\"params\":{\"frameId\":\"5C435D7D01AEBD6C4890398007D9AD3B\"}},\"webview\":\"8252E8A3978C4F28BC07456A417F9F11\"}",
+   "timestamp": 1.797724393349e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.requestWillBeSent\",\"params\":{\"documentURL\":\"chrome://new-tab-page/\",\"frameId\":\"8252E8A3978C4F28BC07456A417F9F11\",\"hasUserGesture\":false,\"initiator\":{\"columnNumber\":0,\"...",
+   "timestamp": 1.797724393349e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.responseReceived\",\"params\":{\"frameId\":\"8252E8A3978C4F28BC07456A417F9F11\",\"hasExtraInfo\":false,\"loaderId\":\"48D99332D44C274D22B0E70E78FAAC82\",\"requestId\":\"3521.4\",\"respo...",
+   "timestamp": 1.797724393349e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.dataReceived\",\"params\":{\"dataLength\":65536,\"encodedDataLength\":0,\"requestId\":\"3521.4\",\"timestamp\":367.511448}},\"webview\":\"8252E8A3978C4F28BC07456A417F9F11\"}",
+   "timestamp": 1.797724393349e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.responseReceived\",\"params\":{\"frameId\":\"8252E8A3978C4F28BC07456A417F9F11\",\"hasExtraInfo\":false,\"loaderId\":\"48D99332D44C274D22B0E70E78FAAC82\",\"requestId\":\"3521.8\",\"respo...",
+   "timestamp": 1.797724393349e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.dataReceived\",\"params\":{\"dataLength\":750,\"encodedDataLength\":0,\"requestId\":\"3521.8\",\"timestamp\":367.5116}},\"webview\":\"8252E8A3978C4F28BC07456A417F9F11\"}",
+   "timestamp": 1.797724393349e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.loadingFinished\",\"params\":{\"encodedBodyLength\":750,\"encodedDataLength\":750,\"requestId\":\"3521.8\",\"timestamp\":367.511169}},\"webview\":\"8252E8A3978C4F28BC07456A417F9F11\"}",
+   "timestamp": 1.797724393349e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.requestWillBeSent\",\"params\":{\"documentURL\":\"chrome://new-tab-page/\",\"frameId\":\"8252E8A3978C4F28BC07456A417F9F11\",\"hasUserGesture\":false,\"initiator\":{\"type\":\"parser\",\"u...",
+   "timestamp": 1.797724393355e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.dataReceived\",\"params\":{\"dataLength\":18106,\"encodedDataLength\":0,\"requestId\":\"3521.4\",\"timestamp\":367.524253}},\"webview\":\"8252E8A3978C4F28BC07456A417F9F11\"}",
+   "timestamp": 1.797724393355e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.loadingFinished\",\"params\":{\"encodedBodyLength\":83642,\"encodedDataLength\":83642,\"requestId\":\"3521.4\",\"timestamp\":367.510487}},\"webview\":\"8252E8A3978C4F28BC07456A417F9F11\"}",
+   "timestamp": 1.797724393355e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.responseReceived\",\"params\":{\"frameId\":\"8252E8A3978C4F28BC07456A417F9F11\",\"hasExtraInfo\":false,\"loaderId\":\"48D99332D44C274D22B0E70E78FAAC82\",\"requestId\":\"3521.9\",\"respo...",
+   "timestamp": 1.797724393362e+12
+}, {
+   "level": "INFO",
+   "message": "{\"message\":{\"method\":\"Network.dataReceived\",\"params\":{\"dataLength\":63416,\"encodedDataLength\":0,\"requestId\":\"3521.9\",\"timestamp\":367.524832}},\"webview\":\"8252E8A3978C4F28BC07456A417F9F11\"}",
+   "timestamp": 1.797724393362e+12
+}, "..." ]
+[1797724403.781][INFO]: [3cbb677147b8e08f764192637ec76214] COMMAND ExecuteCDP {
+   "cmd": "Network.getResponseBody",
+   "params": {
+      "requestId": "3519.178"
+   }
+}
+[1797724403.781][INFO]: Waiting for pending navigations...
+[1797724403.782][INFO]: Done waiting for pending navigations. Status: ok
+[1797724403.782][INFO]: Waiting for pending navigations...
+[1797724403.782][INFO]: Done waiting for pending navigations. Status: ok
+[1797724403.782][INFO]: [3cbb677147b8e08f764192637ec76214] RESPONSE ExecuteCDP {
+   "base64Encoded": false,
+   "body": "{\"content\":{\"page_number\":1,\"page_count\":0,\"page_size\":189,\"total_elements_count\":0},\"data\":[],\"empty\":true,\"upgrade\":false}"
+}
+[1797724403.787][INFO]: [3cbb677147b8e08f764192637ec76214] COMMAND Quit {
+}
+[3470:3506:1219/235323.818457:WARNING:net/extras/sqlite/sqlite_persistent_store_backend_base.cc:182] Failed to post task from FlushAndNotifyInBackground@net/extras/sqlite/sqlite_persistent_store_backend_base.cc:232 to client_task_runner_.
+[3470:3506:1219/235323.818586:WARNING:net/extras/sqlite/sqlite_persistent_store_backend_base.cc:182] Failed to post task from FlushAndNotifyInBackground@net/extras/sqlite/sqlite_persistent_store_backend_base.cc:232 to client_task_runner_.
+[1797724403.842][INFO]: [3cbb677147b8e08f764192637ec76214] RESPONSE Quit
